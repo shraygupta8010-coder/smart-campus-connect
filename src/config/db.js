@@ -1,10 +1,14 @@
 const { createClient } = require('@supabase/supabase-js');
-require('dotenv').config();
+
+// Load dotenv in development only
+if (process.env.NODE_ENV !== 'production') {
+  require('dotenv').config();
+}
 
 // Initialize Supabase client
 const supabase = createClient(
-  process.env.SUPABASE_URL,
-  process.env.SUPABASE_ANON_KEY
+  process.env.SUPABASE_URL || process.env.SUPABASE_URL,
+  process.env.SUPABASE_ANON_KEY || process.env.SUPABASE_ANON_KEY
 );
 
 // Test the connection
