@@ -1,7 +1,11 @@
 const express = require('express');
 const cors = require('cors');
 require('express-async-errors');
-require('dotenv').config();
+
+// Load dotenv in development only
+if (process.env.NODE_ENV !== 'production') {
+  require('dotenv').config();
+}
 
 // Import database to initialize connection
 const supabase = require('./config/db');
